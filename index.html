@@ -4,25 +4,47 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pembuat CV dengan AI</title>
-<meta name="claude:search" content="Aplikasi pembuat CV atau resume berbahasa Indonesia. Pengguna mengisi data, AI memperbaiki ejaan dan kalimat, lalu hasilnya terlihat di pratinjau kertas yang bisa diekspor ke PDF.">
-<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600&family=Source+Serif+4:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Public+Sans:wght@400;600;800&family=Source+Serif+4:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#e9edf2;--card:#fff;--ink:#172033;--muted:#566176;--line:#c3cbd8;--pen:#b3243b;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#141a26;--card:#1e2636;--ink:#e8ecf4;--muted:#a5b0c4;--line:#3a465d;--pen:#ff8395;--on:#2a0a11}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#141a26;--card:#1e2636;--ink:#e8ecf4;--muted:#a5b0c4;--line:#3a465d;--pen:#ff8395;--on:#2a0a11}
+:root{color-scheme:light;--bg:#f4f5fb;--card:#fff;--ink:#161a2e;--muted:#646b85;--line:#e2e4f0;--field:#fafaff;--a:#5b4bdb;--b:#d6457a;--shadow:0 8px 30px rgba(35,30,90,.08)}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1120;--card:#191c30;--ink:#eceefb;--muted:#9fa6c4;--line:#2c3150;--field:#12152a;--a:#8f82ff;--b:#f06a9b;--shadow:0 8px 30px rgba(0,0,0,.35)}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.5 'Public Sans',system-ui,sans-serif}
-main{max-width:1100px;margin:auto;padding:16px;display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));align-items:start}
-h1{font:700 21px/1.2 'Source Serif 4',Georgia,serif;margin:0 0 4px}
-p{margin:0 0 10px}
-label{display:block;font-weight:600;margin-top:12px}
-input,textarea,select{width:100%;margin-top:4px;padding:10px;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px}
-button{font:600 13px 'Public Sans',system-ui,sans-serif;padding:11px 16px;border-radius:6px;border:1px solid var(--pen);background:var(--pen);color:var(--on);margin:12px 8px 0 0;cursor:pointer}
-button.alt{background:transparent;color:var(--pen)}
-button:disabled{opacity:.5}
-#fields h2{font:700 15px 'Source Serif 4',Georgia,serif;margin:22px 0 0;border-bottom:1px solid var(--line)}
-#status{margin-top:12px;color:var(--muted)}
-#notes li{color:var(--pen)}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 'Plus Jakarta Sans',system-ui,sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+header{background:linear-gradient(120deg,#4535c4,#8a3fb8 55%,#cf3f74);color:#fff;padding:calc(28px + env(safe-area-inset-top,0px)) 20px 64px;text-align:center}
+header h1{margin:0;font-size:clamp(24px,6vw,34px);font-weight:800;letter-spacing:-.02em}
+header p{margin:6px 0 0;opacity:.9}
+main{max-width:1180px;margin:-42px auto 0;padding:0 14px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:var(--shadow)}
+.card h2{margin:0 0 2px;font-size:15px;font-weight:800;display:flex;align-items:center;gap:8px}
+.card h2::before{content:'';width:5px;height:18px;border-radius:9px;background:linear-gradient(var(--a),var(--b))}
+label{display:block;font-weight:600;font-size:13px;margin-top:12px}
+input:not([type=checkbox]),textarea,select{width:100%;margin-top:5px;padding:11px 12px;font:inherit;font-size:16px;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:11px;transition:border-color .15s,box-shadow .15s}
+textarea{resize:vertical}
+input:focus,textarea:focus,select:focus{outline:0;border-color:var(--a);box-shadow:0 0 0 3px color-mix(in srgb,var(--a) 22%,transparent)}
+.check{display:flex;gap:8px;align-items:center;font-weight:400;color:var(--muted)}
+.hint{margin:8px 0 0;font-size:12px;color:var(--muted)}
+a{color:var(--a)}
+button{font:700 14px 'Plus Jakarta Sans',system-ui,sans-serif;padding:12px 16px;border-radius:12px;border:1px solid transparent;cursor:pointer;background:linear-gradient(120deg,var(--a),var(--b));color:#fff}
+button.alt{background:var(--card);color:var(--a);border-color:var(--line)}
+button:disabled{opacity:.55;cursor:wait}
+button:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#status{margin:0 4px 8px;font-weight:600}
+#notes{margin:0 0 12px;padding-left:22px;color:var(--b)}
+.preview{position:sticky;top:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;box-shadow:var(--shadow);max-height:calc(100vh - 110px);overflow:auto}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;justify-content:center;gap:10px;padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+.bar button{flex:1;max-width:260px}
+.tabs{display:none}
+@media(max-width:860px){
+main{display:block}
+.tabs{display:flex;gap:6px;position:sticky;top:8px;z-index:4;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:5px;margin-bottom:14px;box-shadow:var(--shadow)}
+.tabs button{flex:1;background:transparent;color:var(--muted);padding:9px}
+.tabs button[aria-selected=true]{background:linear-gradient(120deg,var(--a),var(--b));color:#fff}
+.preview{position:static;max-height:none;display:none;padding:8px}
+body.lihat .preview{display:block}
+body.lihat #form{display:none}
+}
 #cv{background:#fff;color:#1b1f27;padding:32px 28px;min-height:520px;font:11px/1.45 'Source Serif 4',Georgia,serif;overflow-wrap:anywhere}
 #cv h2{font-size:17px;margin:0;line-height:1.2}
 #cv h3{font-size:15px;margin:18px 0 6px;border-bottom:1.5px solid #1b1f27}
@@ -46,43 +68,49 @@ button:disabled{opacity:.5}
 #cv.geometris::before{clip-path:polygon(0 0,100% 0,100% 100%)}#cv.geometris::after{clip-path:polygon(0 30%,70% 100%,0 100%)}
 #cv.polos::before,#cv.polos::after{display:none}
 #cv{padding-bottom:140px}
-@media print{body{background:#fff}main{display:block;padding:0}#form{display:none}#cv{padding:0}:root{padding:0}}
+#cv{border-radius:8px;box-shadow:0 2px 14px rgba(0,0,0,.14);min-height:680px}
 @page{size:A4;margin:0}
 @media print{
-html,body{margin:0;background:#fff}
-#cv{width:210mm;min-height:296mm;padding:18mm 20mm;font-size:11pt;line-height:1.5;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+html,body{margin:0!important;padding:0!important;background:#fff}
+header,.tabs,#form,.bar{display:none!important}
+main{display:block;margin:0;padding:0;max-width:none}
+.preview,body.lihat .preview{display:block!important;position:static;max-height:none;overflow:visible;padding:0;border:0;box-shadow:none;background:#fff;border-radius:0}
+#cv{border-radius:0;box-shadow:none;width:210mm;min-height:296mm;padding:18mm 20mm;font-size:11pt;line-height:1.5;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 #cv h2{font-size:20pt}
 #cv h3{font-size:12pt;margin:6mm 0 2mm;break-after:avoid}
 #cv img{width:30mm;height:40mm;margin:0 0 5mm 6mm}
 #cv::before,#cv::after{width:32mm;height:45mm}
+
 }
 </style>
 </head>
 <body>
+<header><h1>Pembuat CV</h1><p>Tulis seadanya. Gemini yang merapikan.</p></header>
 <main>
+<div class="tabs" role="tablist" style="grid-column:1/-1"><button type="button" role="tab" id="tab-isi" aria-selected="true">Isi data</button><button type="button" role="tab" id="tab-lihat" aria-selected="false">Pratinjau</button></div>
 <section id="form">
-<h1>Pembuat CV</h1>
-<p>Tulis seadanya saja. AI akan merapikan ejaan dan kalimatnya.</p>
+<div class="card"><h2>Tampilan CV</h2>
 <label>Pas foto (dipotong otomatis 3×4)<input type="file" id="foto" accept="image/*"></label>
-<button id="nofoto" class="alt">Hapus foto</button>
 <label>Format CV<select id="format"><option value="formal">Formal (disarankan untuk HRD)</option><option value="riwayat">Riwayat Hidup</option></select></label>
 <label>Hiasan<select id="hias"><option value="titik">Titik-titik</option><option value="gelombang">Lengkung biru</option><option value="geometris">Geometris</option><option value="polos">Polos</option></select></label>
+<div class="row"><button type="button" id="nofoto" class="alt">Hapus foto</button></div>
+</div>
 <div id="fields"></div>
-<button id="fix">Perbaiki CV dengan AI</button>
-<button id="undo" class="alt" hidden>Kembalikan tulisan saya</button>
-<button id="clear" class="alt">Kosongkan</button>
+<p class="hint">Saat tombol Rapikan CV ditekan, isi CV (tanpa foto) dikirim ke Google Gemini.</p>
 <div id="status" role="status"></div>
 <ul id="notes"></ul>
-<p style="color:var(--muted);margin-top:12px">Untuk menyimpan PDF, pakai menu Export → PDF di halaman ini. Isi CV dikirim ke Claude hanya saat tombol perbaiki ditekan.</p>
+<div class="row"><button type="button" id="undo" class="alt" hidden>Kembalikan tulisan saya</button><button type="button" id="clear" class="alt">Kosongkan</button></div>
 </section>
-<article id="cv" aria-label="Pratinjau CV"></article>
+<div class="preview"><article id="cv" aria-label="Pratinjau CV"></article></div>
 </main>
+<nav class="bar"><button type="button" id="fix">✨ Rapikan CV</button><button type="button" id="pdf" class="alt">⬇ Export ke PDF</button></nav>
 <script>
 const F=[['nama','Nama lengkap',0,'Data diri'],['posisi','Posisi yang dilamar'],['ttl','Tempat, tanggal lahir'],['jk','Jenis kelamin'],['agama','Agama (boleh kosong)'],['kontak','No. HP / WhatsApp'],['email','Email'],['alamat','Alamat'],['profil','Tentang saya (boleh kosong, disusun AI)',3],['pendidikan','Sekolah / kampus, jurusan, tahun, nilai',4,'Data sekolah'],['pengalaman','Kerja / magang: tempat, tahun, tugas',5,'Pengalaman'],['organisasi','Organisasi dan kegiatan',3],['keahlian','Keahlian',3,'Lain-lain'],['sertifikat','Sertifikat dan prestasi',3],['bahasa','Bahasa',2]];
 const $=id=>document.getElementById(id);
 let data={},before=null,busy=false;
 try{data=JSON.parse(localStorage.getItem('cv')||'{}')||{}}catch(e){}
-F.forEach(([k,t,r,g])=>{if(g)$('fields').append(el('h2',g));const l=document.createElement('label');l.textContent=t;const i=document.createElement(r?'textarea':'input');if(r)i.rows=r;i.id=k;i.oninput=()=>{data[k]=i.value;draw();save()};l.append(i);$('fields').append(l)});
+let card;
+F.forEach(([k,t,r,g])=>{if(g){card=el('div','');card.className='card';card.append(el('h2',g));$('fields').append(card)}const l=document.createElement('label');l.textContent=t;const i=document.createElement(r?'textarea':'input');if(r)i.rows=r;i.id=k;i.oninput=()=>{data[k]=i.value;draw();save()};l.append(i);card.append(l)});
 function save(){try{localStorage.setItem('cv',JSON.stringify(data))}catch(e){}}
 function el(tag,text){const e=document.createElement(tag);e.textContent=text;return e}
 function draw(){const c=$('cv');c.replaceChildren();c.className=data.hias||'polos';$('hias').value=c.className;$('format').value=data.format||'formal';
@@ -101,24 +129,43 @@ if(data.pendidikan){c.append(el('h3','Riwayat pendidikan'));data.pendidikan.spli
 [['pengalaman','Pengalaman'],['organisasi','Organisasi'],['keahlian','Keterampilan'],['sertifikat','Sertifikat dan prestasi'],['bahasa','Bahasa']].forEach(([k,t])=>{if(data[k])c.append(el('h3',t),el('div',data[k]))})}
 function fill(){F.forEach(([k])=>$(k).value=data[k]||'');draw()}
 function lock(v){busy=v;['fix','undo','clear',...F.map(f=>f[0])].forEach(i=>$(i).disabled=v)}
-let sample=null;
-const ready=(window.claude?window.claude.use('sample'):Promise.resolve(null)).then(s=>sample=s).catch(()=>{});
+const API_KEY=''; // TEMPEL API key Gemini kamu di antara tanda petik ini
+const MODEL='gemini-3.8-flash';
+const PROMPT = 'Anda editor CV profesional. Perbaiki ejaan, tata bahasa, dan kalimat agar ringkas, profesional, dan sesuai posisi yang dilamar. Pakai bahasa yang sama dengan isian. JANGAN mengarang fakta, angka, perusahaan, atau keahlian. Jika profil kosong, susun 2-3 kalimat hanya dari data yang ada. Kolom lain yang kosong tetap kosong. Nama, tanggal lahir, nomor, email, dan alamat jangan diubah isinya. Urutkan pendidikan dan pengalaman dari yang terbaru. Pendidikan ditulis satu sekolah per baris dengan tahun di akhir baris. Pengalaman dan organisasi ditulis sebagai poin diawali "• ". Balas hanya JSON: {"cv":{' + F.map(f => f[0]).map(f => '"' + f + '":string').join(',') + '},"saran":[maksimal 4 string berbahasa Indonesia tentang informasi yang sebaiknya ditambahkan]}. Data CV:\n';
+
+async function askAI(){
+const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),90000);
+try{
+const res=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+MODEL+':generateContent',{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json','x-goog-api-key':API_KEY},body:JSON.stringify({contents:[{parts:[{text:PROMPT+JSON.stringify({...data,foto:undefined})}]}],generationConfig:{responseMimeType:'application/json'}})});
+const j=await res.json().catch(()=>({}));
+if(!res.ok){if(res.status===429)throw new Error('Kuota AI sedang habis. Coba lagi nanti.');throw new Error('Gemini error '+res.status+': '+((j.error&&j.error.message)||''))}
+const parts=(j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts)||[];
+const text=parts.filter(p=>!p.thought).map(p=>p.text||'').join('').trim().replace(/^```(?:json)?\s*|\s*```$/g,'');
+try{return JSON.parse(text)}catch(e){throw new Error('Jawaban AI tidak terbaca. Coba lagi.')}
+}catch(e){if(e.name==='AbortError')throw new Error('Terlalu lama menunggu. Coba lagi.');if(e instanceof TypeError)throw new Error('Tidak bisa terhubung ke Google.');throw e}
+finally{clearTimeout(timer)}
+}
 $('fix').onclick=async()=>{
 if(busy)return;
-if(!F.some(([k])=>(data[k]||'').trim())){$('status').textContent='Isi dulu minimal satu kolom.';return}
-lock(true);$('status').textContent='AI sedang membaca CV Anda…';$('notes').replaceChildren();
-await ready;
-if(!sample){$('status').textContent='AI tidak tersedia di tampilan ini. Buka halaman lewat claude.ai dalam keadaan sudah masuk.';lock(false);return}
+if(!API_KEY){$('status').textContent='API key belum diisi di kode.';$('status').scrollIntoView({block:'center'});return}
+if(!F.some(([k])=>(data[k]||'').trim())){tab(false);$('status').textContent='Isi dulu minimal satu kolom.';$('status').scrollIntoView({block:'center'});return}
+lock(true);$('fix').textContent='Sedang merapikan…';$('status').textContent='AI sedang membaca CV kamu…';$('notes').replaceChildren();
 try{
-const r=await sample.json('Anda editor CV profesional. Perbaiki ejaan, tata bahasa, dan kalimat agar ringkas, profesional, dan sesuai posisi yang dilamar. Pakai bahasa yang sama dengan isian. JANGAN mengarang fakta, angka, perusahaan, atau keahlian. Jika profil kosong, susun 2-3 kalimat hanya dari data yang ada. Kolom lain yang kosong tetap kosong. Nama, tanggal lahir, nomor, email, dan alamat jangan diubah isinya. Urutkan pendidikan dan pengalaman dari yang terbaru. Pendidikan ditulis satu sekolah per baris dengan tahun di akhir baris. Pengalaman dan organisasi ditulis sebagai poin diawali "• ". Balas hanya JSON: {"cv":{'+F.map(f=>'"'+f[0]+'":string').join(',')+'},"saran":[maksimal 4 string berbahasa Indonesia tentang informasi yang sebaiknya ditambahkan]}. Data CV:\n'+JSON.stringify({...data,foto:undefined}),{cache:false});
-if(!r||!r.cv)throw new Error();
+const r=await askAI();
+if(!r||!r.cv)throw new Error('Jawaban AI tidak lengkap. Coba lagi.');
 before={...data};
 F.forEach(([k])=>{if((k==='profil'||(before[k]||'').trim())&&typeof r.cv[k]==='string'&&r.cv[k].trim())data[k]=r.cv[k]});
 fill();save();
 (Array.isArray(r.saran)?r.saran:[]).slice(0,4).forEach(s=>$('notes').append(el('li',String(s))));
 $('undo').hidden=false;$('status').textContent='Selesai. Cek lagi hasilnya, pastikan semuanya benar.';
-}catch(e){$('status').textContent=e&&e.code==='rate_limited'?'Terlalu sering. Tunggu sebentar lalu coba lagi.':'Belum berhasil diperbaiki. Tulisan Anda aman, silakan coba lagi.'}
-lock(false)};
+}catch(e){$('status').textContent=e.message+' Tulisan kamu aman.'}
+lock(false);$('fix').textContent='✨ Rapikan CV';$('status').scrollIntoView({block:'center'})};
+function tab(lihat){document.body.classList.toggle('lihat',lihat);$('tab-isi').setAttribute('aria-selected',!lihat);$('tab-lihat').setAttribute('aria-selected',lihat)}
+$('tab-isi').onclick=()=>tab(false);$('tab-lihat').onclick=()=>tab(true);
+const title=document.title;
+window.onbeforeprint=()=>{document.title='CV - '+((data.nama||'').trim()||'Tanpa Nama')};
+window.onafterprint=()=>{document.title=title};
+$('pdf').onclick=()=>window.print();
 $('undo').onclick=()=>{data={...before,foto:data.foto,hias:data.hias,format:data.format};fill();save();$('undo').hidden=true;$('notes').replaceChildren();$('status').textContent='Tulisan asli dikembalikan.'};
 let sure=false;
 $('clear').onclick=()=>{if(!sure){sure=true;$('clear').textContent='Tekan lagi untuk menghapus';setTimeout(()=>{sure=false;$('clear').textContent='Kosongkan'},3000);return}
