@@ -103,7 +103,7 @@ main{display:block;margin:0;padding:0;max-width:none}
 </section>
 <div class="preview"><article id="cv" aria-label="Pratinjau CV"></article></div>
 </main>
-<nav class="bar"><button type="button" id="fix">✨ Rapikan CV</button><button type="button" id="pdf" class="alt">⬇ Export ke PDF</button></nav>
+<nav class="bar"><button type="button" id="fix">Rapikan CV</button><button type="button" id="pdf" class="alt">⬇ Export ke PDF</button></nav>
 <script>
 const F=[['nama','Nama lengkap',0,'Data diri'],['posisi','Posisi yang dilamar'],['ttl','Tempat, tanggal lahir'],['jk','Jenis kelamin'],['agama','Agama (boleh kosong)'],['kontak','No. HP / WhatsApp'],['email','Email'],['alamat','Alamat'],['profil','Tentang saya (boleh kosong, disusun AI)',3],['pendidikan','Sekolah / kampus, jurusan, tahun, nilai',4,'Data sekolah'],['pengalaman','Kerja / magang: tempat, tahun, tugas',5,'Pengalaman'],['organisasi','Organisasi dan kegiatan',3],['keahlian','Keahlian',3,'Lain-lain'],['sertifikat','Sertifikat dan prestasi',3],['bahasa','Bahasa',2]];
 const $=id=>document.getElementById(id);
@@ -129,7 +129,7 @@ if(data.pendidikan){c.append(el('h3','Riwayat pendidikan'));data.pendidikan.spli
 [['pengalaman','Pengalaman'],['organisasi','Organisasi'],['keahlian','Keterampilan'],['sertifikat','Sertifikat dan prestasi'],['bahasa','Bahasa']].forEach(([k,t])=>{if(data[k])c.append(el('h3',t),el('div',data[k]))})}
 function fill(){F.forEach(([k])=>$(k).value=data[k]||'');draw()}
 function lock(v){busy=v;['fix','undo','clear',...F.map(f=>f[0])].forEach(i=>$(i).disabled=v)}
-const API_KEY=''; // TEMPEL API key Gemini kamu di antara tanda petik ini
+const API_KEY='AQ.Ab8RN6IBGMMrJQ0DK9hyVcytpOqADlDuvWitSLVjIw5c6m-f5Q'; // TEMPEL API key Gemini kamu di antara tanda petik ini
 const MODEL='gemini-3.8-flash';
 const PROMPT = 'Anda editor CV profesional. Perbaiki ejaan, tata bahasa, dan kalimat agar ringkas, profesional, dan sesuai posisi yang dilamar. Pakai bahasa yang sama dengan isian. JANGAN mengarang fakta, angka, perusahaan, atau keahlian. Jika profil kosong, susun 2-3 kalimat hanya dari data yang ada. Kolom lain yang kosong tetap kosong. Nama, tanggal lahir, nomor, email, dan alamat jangan diubah isinya. Urutkan pendidikan dan pengalaman dari yang terbaru. Pendidikan ditulis satu sekolah per baris dengan tahun di akhir baris. Pengalaman dan organisasi ditulis sebagai poin diawali "• ". Balas hanya JSON: {"cv":{' + F.map(f => f[0]).map(f => '"' + f + '":string').join(',') + '},"saran":[maksimal 4 string berbahasa Indonesia tentang informasi yang sebaiknya ditambahkan]}. Data CV:\n';
 
